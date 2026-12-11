@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fulfillment-lakehouse-engine"
+version = "1.0.0"
+description = "Polars + Parquet lakehouse pipeline that turns messy spreadsheet exports into executive workbooks and dashboards without Excel automation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Fulfillment Lakehouse Contributors" }]
+keywords = ["polars", "parquet", "openxml", "data-engineering", "etl", "excel"]
+dependencies = [
+    "polars>=1.0",
+    "fastexcel>=0.12",
+    "pyarrow>=15.0",
+    "openpyxl>=3.1",
+    "pillow>=10.1",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5", "mypy>=1.10"]
+
+[project.scripts]
+fulfillment-lakehouse = "fulfillment_lakehouse.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fulfillment_lakehouse"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]
+addopts = "-ra -q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true

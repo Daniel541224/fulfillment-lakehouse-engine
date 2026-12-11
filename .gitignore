@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Environments
+.venv/
+venv/
+.env
+
+# Generated artifacts (reproducible via scripts/generate_mock_data.py)
+/data/
+/lakehouse/
+/output/
+/benchmarks/results/
+*.parquet
+*.xlsx
+*.csv
+*.png
+*.log
+*.tmp
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
